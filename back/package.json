@@ -1,0 +1,19 @@
+{
+  "name": "composio-dep-graph",
+  "type": "module",
+  "scripts": {
+    "fetch-raw": "tsx fetch-raw.ts",
+    "start": "tsx run.ts",
+    "start:no-llm": "tsx run.ts --no-llm",
+    "all": "npm run fetch-raw && npm run start",
+    "all:no-llm": "npm run fetch-raw && npm run start:no-llm"
+  },
+  "dependencies": {
+    "@composio/core": "^0.9.0",
+    "dotenv": "^16.6.1"
+  },
+  "devDependencies": {
+    "tsx": "^4.21.0",
+    "typescript": "~5.9.3"
+  }
+}
