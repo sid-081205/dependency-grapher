@@ -20,6 +20,8 @@ from repo root, `cd back && npm install`, then either `npm run all:no-llm` (fetc
 
 ---
 
+original instructions:
+
 # build a tool dependency graph (60-120 mins)
 
 we care about the quality and structure of the dependency relationships you discover
@@ -48,13 +50,7 @@ the final submission should be a visualized dependency graph where i can see con
 
 1. go to https://platform.composio.dev and get an api key
 2. run `COMPOSIO_API_KEY=PUT_YOUR_KEY_HERE sh scaffold.sh` will give you an **openrouter-key**
-3. **`cd back && npm install`**
-4. **`cd back && npm run fetch-raw`** — calls Composio; writes **`back/data/raw/google_raw.json`** and **`github_raw.json`**
-5. Run the pipeline from **`back/`** — reads **`data/raw/`**, writes **`output/`**, copies edges to **`front/src/`**:
-   - **`npm run start:no-llm`** — deterministic only (no localhost LLM proxy)
-   - **`npm run start`** — includes LLM pass (needs API on **`localhost:8001`**, see `back/3-llm.ts`)
-   - Shortcut: **`npm run all:no-llm`** (`fetch-raw` + deterministic graph) or **`npm run all`** (fetch + **`start`** with LLM — needs localhost proxy)
-6. Open the visualizer from **`front/`** (`npm run dev` — see `front/package.json`). Tool fetch details also noted in **`src/index.ts`** (comments).
+3. check `src/index.ts` to see how to fetch full google raw tools (fastest way to run is https://bun.sh/)
 
 you can implement this with whatever language you want, feel free to use language models and coding tools
 
@@ -75,3 +71,4 @@ examples:
 - `sh upload.sh your_email@example.com --skip-session`
 
 NOTE:  Feel free to use LLM, you will be judged by the quality of output, eval...
+
